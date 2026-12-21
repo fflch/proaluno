@@ -1,0 +1,22 @@
+- name: Instalação de pacotes conky
+  apt:
+    pkg:
+      - conky-all
+      - conky
+      - acct
+
+- name: Copy .conkyrc
+  template:
+    src: conkyrc
+    dest: /etc/skel/.conkyrc
+    mode: '0755'
+
+- name: Copy .timer
+  copy:
+    src: files/timer.sh
+    dest: /proaluno/timer.sh
+    mode: '0755'
+
+
+
+

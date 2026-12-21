@@ -1,0 +1,61 @@
+---
+
+
+
+- import_tasks: update.yml
+
+- import_tasks: pacotes_debian.yml
+  when: proaluno_install_pacotes_debian
+
+#- import_tasks: reboot.yml
+#- import_tasks: conky.yml
+
+# Scripts chamados por outras tarefas
+- import_tasks: scripts.yml
+
+# Mensagem de boas-vindas
+- import_tasks: welcome.yml
+  when: proaluno_welcome_message
+
+# Interface grafica
+- import_tasks: gui.yml
+
+# Scripts de status
+#- import_tasks: status_pc.yml
+
+# Lightdm, para gerenciamento de ambiente
+- import_tasks: lightdm.yml
+
+# Impede o desligamento do pc via interface 
+- import_tasks: restrict_shutdown.yml
+
+# Cron para desligar os pcs as 23h00
+- import_tasks: cron_shutdown.yml
+
+# Impede as formas de bloquear a tela
+# No XFCE, esta disponivel o light-locker
+- import_tasks: disable_screenlock.yml
+  when: proaluno_gui == "xfce"
+
+#- import_tasks: make_ssh_folder.yml
+#- import_tasks: firefox.yml
+
+# gis versão mais nova
+#- import_tasks: qgis.yml
+
+#- import_tasks: update_keys.yml
+#  when: proaluno_update_keys
+
+#- import_tasks: home.yml
+#- import_tasks: presamba.yml
+
+#- import_tasks: external_roles.yml
+
+# Instalação programa opengrads
+- import_tasks: opengrads.yml
+
+
+
+
+
+
