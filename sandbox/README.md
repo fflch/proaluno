@@ -11,7 +11,7 @@
 
 #### Instalando roles:
 
-    cd playbooks-sandbox-proaluno
+    cd sandbox
     ansible-galaxy install -r requirements.yml --force
 
 ## Samba DC
